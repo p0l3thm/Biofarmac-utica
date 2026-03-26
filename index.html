@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="es" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DermoGestión Biofarmacéutica</title>
+    <!-- Tailwind CSS (via CDN para uso inmediato sin instalación) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <!-- Configuración personalizada de Tailwind -->
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#0ea5e9', // Azul biotecnología
+                        secondary: '#0f172a', // Azul oscuro noche
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Animaciones suaves */
+        .fade-in { animation: fadeIn 0.5s ease-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        /* Transiciones uniformes */
+        body { transition: background-color 0.3s ease, color 0.3s ease; }
+    </style>
+</head>
+<body class="bg-slate-100 dark:bg-slate-900 text-slate-800 dark:text-slate-100 min-h-screen">
+    
+    <!-- Barra Superior (Header) -->
+    <header class="bg-secondary text-white shadow-xl px-6 py-4 flex justify-between items-center sticky top-0 z-50">
+        <div class="flex items-center gap-4 cursor-pointer">
+            <div class="w-10 h-10 rounded-xl bg-primary/20 flex items-center justify-center">
+                <i class="fa-solid fa-flask text-primary text-2xl drop-shadow-md"></i>
+            </div>
+            <div>
+                <span class="text-2xl font-extrabold tracking-tight">Dermo<span class="text-primary">Gestión</span></span>
+                <span class="text-xs absolute -bottom-3 left-[56px] font-light opacity-60 uppercase tracking-widest hidden sm:block">Biofarmacéutica</span>
+            </div>
+        </div>
+        
+        <nav class="hidden md:flex items-center gap-8">
+            <a href="#" class="text-primary font-bold flex items-center gap-2 hover:text-white transition"><i class="fa-solid fa-chart-pie"></i> Inicio</a>
+            <a href="#" class="text-slate-400 font-medium flex items-center gap-2 hover:text-primary transition"><i class="fa-solid fa-boxes-stacked"></i> Inventario</a>
+            <a href="#" class="text-slate-400 font-medium flex items-center gap-2 hover:text-primary transition"><i class="fa-solid fa-users"></i> Pacientes</a>
+            <a href="#" class="text-slate-400 font-medium flex items-center gap-2 hover:text-primary transition"><i class="fa-solid fa-notes-medical"></i> Consultas</a>
+            <div class="w-px h-6 bg-slate-700 mx-2"></div>
+            
+            <!-- Botón Dark Mode -->
+            <button onclick="toggleDarkMode()" class="text-slate-300 hover:text-primary transition p-2 rounded-full hover:bg-slate-800" title="Cambiar Tema">
+                <i class="fa-solid fa-sun text-xl" id="theme-icon"></i>
+            </button>
+            
+            <!-- Perfil de Usuario -->
+            <div class="flex items-center gap-3 bg-slate-800 rounded-full pr-4 pl-1 py-1 cursor-pointer border border-slate-700 hover:border-primary transition">
+                <div class="w-8 h-8 rounded-full bg-gradient-to-tr from-primary to-sky-300 flex items-center justify-center font-bold text-white shadow-md">
+                    P
+                </div>
+                <span class="text-sm font-semibold">Polet</span>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Contenido Principal -->
+    <main class="w-full max-w-7xl mx-auto p-6 md:p-10 fade-in">
+        
+        <div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-8 gap-4">
+            <div>
+                <h1 class="text-4xl font-extrabold tracking-tight text-slate-800 dark:text-white mb-2">Panel de Control</h1>
+                <p class="text-slate-500 dark:text-slate-400">Resumen y estado actual del inventario biofarmacéutico.</p>
+            </div>
+            <div class="text-sm font-medium text-slate-500 bg-white dark:bg-slate-800 px-4 py-2 rounded-full shadow-sm border border-slate-200 dark:border-slate-700">
+                <i class="fa-regular fa-calendar mr-2"></i> Hoy: <span id="current-date">--/--/----</span>
+            </div>
+        </div>
+        
+        <!-- Indicadores (KPIs) -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
+            <!-- Tarjeta 1 - Total -->
+            <div class="bg-white dark:bg-slate-800 rounded-2xl shadow-lg border border-slate-100 dark:border-slate-700/50 p-6 flex justify-between items-center group hover:shadow-xl hover:border-primary/50 transition-all transform hover:-translate-y-1">
+                <div>
+                    <p class="text-slate-500 dark:text-slate-400 text-xs uppercase tracking-widest font-bold mb-1">Total de Productos</p>
+                    <p class="text-5xl font-black text-slate-800 dark:text-white">124</p>
+                </div>
+                <div class="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center text-primary text-3xl group-hover:scale-110 transition-transform">
+                    <i class="fa-solid fa-cubes"></i>
+                </div>
+            </div>
+            <!-- Tarjeta 2 - Por Vencer -->
+            <div class="bg-white dark:bg-slate-800 rounded-2xl shadow-lg border border-slate-100 dark:border-slate-700/50 p-6 flex justify-between items-center group hover:shadow-xl hover:border-amber-500/50 transition-all transform hover:-translate-y-1">
+                <div>
+                    <p class="text-slate-500 dark:text-slate-400 text-xs uppercase tracking-widest font-bold mb-1">Próximos a Vencer</p>
+                    <p class="text-5xl font-black text-amber-500">12</p>
+                </div>
+                <div class="w-16 h-16 rounded-full bg-amber-500/10 flex items-center justify-center text-amber-500 text-3xl group-hover:scale-110 transition-transform">
+                    <i class="fa-solid fa-triangle-exclamation"></i>
+                </div>
+            </div>
+            <!-- Tarjeta 3 - Caducados -->
+            <div class="bg-white dark:bg-slate-800 rounded-2xl shadow-lg border border-slate-100 dark:border-slate-700/50 p-6 flex justify-between items-center group hover:shadow-xl hover:border-red-500/50 transition-all transform hover:-translate-y-1">
+                <div>
+                    <p class="text-slate-500 dark:text-slate-400 text-xs uppercase tracking-widest font-bold mb-1">Productos Caducados</p>
+                    <p class="text-5xl font-black text-red-500">3</p>
+                </div>
+                <div class="w-16 h-16 rounded-full bg-red-500/10 flex items-center justify-center text-red-500 text-3xl group-hover:scale-110 transition-transform">
+                    <i class="fa-solid fa-skull-crossbones"></i>
+                </div>
+            </div>
+        </div>
+
+        <div class="flex flex-col lg:flex-row gap-8">
+            <!-- Tabla Principal -->
+            <div class="flex-[3] bg-white dark:bg-slate-800 rounded-3xl shadow-lg border border-slate-100 dark:border-slate-700 overflow-hidden relative">
+                
+                <!-- Gradiente de decoración en top -->
+                <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-primary via-blue-500 to-emerald-400"></div>
+
+                <div class="p-8 border-b border-slate-100 dark:border-slate-700/50 flex justify-between items-center bg-slate-50 dark:bg-slate-800/80">
+                    <h2 class="text-2xl font-bold flex items-center gap-3">
+                        <i class="fa-solid fa-bell text-red-500 fa-shake" style="--fa-animation-duration: 3s;"></i>
+                        Alertas de Trazabilidad Química
+                    </h2>
+                    <button class="text-sm font-semibold bg-white dark:bg-slate-700 border border-slate-200 dark:border-slate-600 px-4 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-600 transition shadow-sm">
+                        Ver Todo <i class="fa-solid fa-chevron-right ml-1 text-xs text-primary"></i>
+                    </button>
+                </div>
+                
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-white dark:bg-slate-800 text-slate-400 text-sm font-bold uppercase tracking-wider">
+                                <th class="py-4 px-6">Producto Completo</th>
+                                <th class="py-4 px-6">Principio Activo</th>
+                                <th class="py-4 px-6 text-center">Nº Lote</th>
+                                <th class="py-4 px-6 text-center">Fecha Caducidad</th>
+                                <th class="py-4 px-6 text-center">Estado Terapéutico</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-100 dark:divide-slate-700/50 text-sm">
+                            
+                            <!-- Producto Crítico -->
+                            <tr class="hover:bg-red-50 dark:hover:bg-red-900/10 transition-colors group">
+                                <td class="py-5 px-6">
+                                    <div class="flex items-center gap-3 shadow-sm rounded-lg p-1 w-fit bg-red-100/50 dark:bg-transparent">
+                                        <div class="w-8 h-8 rounded bg-red-100 dark:bg-red-900/50 flex items-center justify-center text-red-600"><i class="fa-solid fa-prescription-bottle-medical"></i></div>
+                                        <span class="font-bold text-slate-800 dark:text-white">Serum Resveratrol + Vit C</span>
+                                    </div>
+                                </td>
+                                <td class="py-5 px-6 font-medium text-slate-600 dark:text-slate-300">Ácido L-Ascórbico 15%</td>
+                                <td class="py-5 px-6 text-center font-mono opacity-70">L-2039X</td>
+                                <td class="py-5 px-6 text-center font-semibold text-red-500">12/05/2024</td>
+                                <td class="py-5 px-6">
+                                    <div class="flex justify-center">
+                                        <span class="inline-flex items-center px-3 py-1.5 rounded-full text-xs font-bold bg-red-100 text-red-700 border border-red-200 dark:border-transparent dark:bg-red-500/20 dark:text-red-400">
+                                            <span class="w-2 h-2 rounded-full bg-red-500 mr-2 animate-pulse"></span> Degradación Inminente
+                                        </span>
+                                    </div>
+                                </td>
+                            </tr>
+                            
+                            <!-- Producto Alerta -->
+                            <tr class="hover:bg-slate-50 dark:hover:bg-slate-700/30 transition-colors group">
+                                <td class="py-5 px-6">
+                                    <div class="flex items-center gap-3">
+                                        <div class="w-8 h-8 rounded bg-amber-100 dark:bg-amber-900/50 flex items-center justify-center text-amber-600"><i class="fa-solid fa-jar"></i></div>
+                                        <span class="font-bold text-slate-800 dark:text-white">Peeling Ácido Múltiple</span>
+                                    </div>
+                                </td>
+                                <td class="py-5 px-6 font-medium text-slate-600 dark:text-slate-300">Ácido Glicólico 30% + Salicílico</td>
+                                <td class="py-5 px-6 text-center font-mono opacity-70">P-1123A</td>
+                                <td class="py-5 px-6 text-center font-semibold text-amber-500">01/06/2024</td>
+                                <td class="py-5 px-6">
+                                    <div class="flex justify-center">
+                                        <span class="inline-flex items-center px-3 py-1.5 rounded-full text-xs font-bold bg-amber-100 text-amber-700 border border-amber-200 dark:border-transparent dark:bg-amber-500/20 dark:text-amber-400">
+                                            <span class="w-2 h-2 rounded-full bg-amber-500 mr-2"></span> Revisión Activa
+                                        </span>
+                                    </div>
+                                </td>
+                            </tr>
+
+                            <!-- Producto Óptimo -->
+                            <tr class="hover:bg-slate-50 dark:hover:bg-slate-700/30 transition-colors group">
+                                <td class="py-5 px-6">
+                                    <div class="flex items-center gap-3">
+                                        <div class="w-8 h-8 rounded bg-emerald-100 dark:bg-emerald-900/50 flex items-center justify-center text-emerald-600"><i class="fa-solid fa-pump-soap"></i></div>
+                                        <span class="font-bold text-slate-800 dark:text-white">Crema Noche Reparadora</span>
+                                    </div>
+                                </td>
+                                <td class="py-5 px-6 font-medium text-slate-600 dark:text-slate-300">Retinol Microencapsulado 0.5%</td>
+                                <td class="py-5 px-6 text-center font-mono opacity-70">R-8488Z</td>
+                                <td class="py-5 px-6 text-center font-semibold text-slate-500">20/11/2024</td>
+                                <td class="py-5 px-6">
+                                    <div class="flex justify-center">
+                                        <span class="inline-flex items-center px-3 py-1.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-700 border border-emerald-200 dark:border-transparent dark:bg-emerald-500/20 dark:text-emerald-400">
+                                            <span class="w-2 h-2 rounded-full bg-emerald-500 mr-2"></span> Estabilidad Óptima
+                                        </span>
+                                    </div>
+                                </td>
+                            </tr>
+                            
+                            <!-- Producto Óptimo -->
+                            <tr class="hover:bg-slate-50 dark:hover:bg-slate-700/30 transition-colors group">
+                                <td class="py-5 px-6">
+                                    <div class="flex items-center gap-3">
+                                        <div class="w-8 h-8 rounded bg-emerald-100 dark:bg-emerald-900/50 flex items-center justify-center text-emerald-600"><i class="fa-solid fa-sun_plant_wilt"></i></div> <!-- fake icon but valid fa block visually -->
+                                        <span class="font-bold text-slate-800 dark:text-white">Protección Solar Física SPF50+</span>
+                                    </div>
+                                </td>
+                                <td class="py-5 px-6 font-medium text-slate-600 dark:text-slate-300">Óxido de Zinc y Dióxido de Titanio</td>
+                                <td class="py-5 px-6 text-center font-mono opacity-70">S-0992F</td>
+                                <td class="py-5 px-6 text-center font-semibold text-slate-500">15/01/2025</td>
+                                <td class="py-5 px-6">
+                                    <div class="flex justify-center">
+                                        <span class="inline-flex items-center px-3 py-1.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-700 border border-emerald-200 dark:border-transparent dark:bg-emerald-500/20 dark:text-emerald-400">
+                                            <span class="w-2 h-2 rounded-full bg-emerald-500 mr-2"></span> Estabilidad Óptima
+                                        </span>
+                                    </div>
+                                </td>
+                            </tr>
+
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Accesos Rápidos Vertical -->
+            <div class="flex-[1] flex flex-col gap-4">
+                
+                <!-- Botón Acción 1 -->
+                <button class="bg-gradient-to-br from-primary to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white rounded-3xl p-6 text-left shadow-lg shadow-blue-500/30 transition-all transform hover:-translate-y-1 relative overflow-hidden group">
+                    <div class="absolute -right-6 -top-6 text-blue-400/30 text-8xl group-hover:rotate-12 transition-transform duration-500"><i class="fa-solid fa-box-open"></i></div>
+                    <div class="relative z-10">
+                        <div class="w-12 h-12 bg-white/20 backdrop-blur-md rounded-xl flex items-center justify-center text-white text-xl mb-4">
+                            <i class="fa-solid fa-plus"></i>
+                        </div>
+                        <h3 class="font-bold text-xl mb-1">Registrar Ingreso</h3>
+                        <p class="text-blue-100 text-sm opacity-90">Alta de inventario por lote</p>
+                    </div>
+                </button>
+
+                <!-- Botón Acción 2 -->
+                <button class="bg-white dark:bg-slate-800 border border-slate-100 dark:border-slate-700 hover:border-slate-300 dark:hover:border-slate-500 text-slate-800 dark:text-white rounded-3xl p-6 text-left shadow-lg transition-all transform hover:-translate-y-1 relative overflow-hidden group">
+                    <div class="absolute -right-6 -bottom-6 text-slate-100 dark:text-slate-700/50 text-8xl group-hover:-rotate-6 transition-transform duration-500"><i class="fa-solid fa-user-doctor"></i></div>
+                    <div class="relative z-10">
+                        <div class="w-12 h-12 bg-slate-100 dark:bg-slate-700 rounded-xl flex items-center justify-center text-secondary dark:text-white text-xl mb-4 group-hover:bg-primary group-hover:text-white transition-colors">
+                            <i class="fa-solid fa-user-plus"></i>
+                        </div>
+                        <h3 class="font-bold text-xl mb-1">Nueva Consulta</h3>
+                        <p class="text-slate-500 dark:text-slate-400 text-sm">Asignar tratamiento a cliente</p>
+                    </div>
+                </button>
+
+                <!-- Botón Acción 3 -->
+                <button class="bg-transparent border-2 border-dashed border-slate-300 dark:border-slate-600 hover:border-primary hover:bg-primary/5 text-slate-600 dark:text-slate-300 hover:text-primary rounded-3xl p-6 flex flex-col items-center justify-center gap-3 shadow-sm transition-all text-center group h-full cursor-pointer">
+                    <i class="fa-solid fa-file-pdf text-3xl group-hover:scale-110 transition-transform"></i>
+                    <span class="font-bold text-sm">Auditoría / Trazabilidad</span>
+                </button>
+
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // Lógica súper básica de Dark Mode para demostración
+        function toggleDarkMode() {
+            document.documentElement.classList.toggle('dark');
+            const icon = document.getElementById('theme-icon');
+            if (document.documentElement.classList.contains('dark')) {
+                icon.classList.replace('fa-moon', 'fa-sun');
+            } else {
+                icon.classList.replace('fa-sun', 'fa-moon');
+            }
+        }
+        
+        // Colocar fecha actual
+        const now = new Date();
+        document.getElementById('current-date').innerText = now.toLocaleDateString('es-ES', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+    </script>
+</body>
+</html>
